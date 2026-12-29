@@ -14,7 +14,7 @@ export const ORDER = ['bloom', 'thorns', 'storm', 'moths', 'starfall', 'colossus
 const FROM = { bloom: 1, thorns: 3, storm: 5, moths: 8, starfall: 11, colossus: 14, maw: 18, tide: 22 };
 //            name, form, size, extras
 const W = [
-  ['First Lamp', 'isle', 44, { high: .7, rough: .35, rocks: 0 }], ['Ankle Deep', 'twins', 44, { high: .75, rough: .35 }], ['Reedmother', 'isle', 48, { rough: .55 }], ['Two Herons', 'bridge', 48, {}], ['Murrow\'s Bed', 'lagoon', 50, { rough: .5 }],
+  ['First Lamp', 'isle', 38, { high: .7, rough: .35, rocks: 0 }], ['Ankle Deep', 'twins', 42, { high: .75, rough: .35 }], ['Reedmother', 'isle', 48, { rough: .55 }], ['Two Herons', 'bridge', 48, {}], ['Murrow\'s Bed', 'lagoon', 50, { rough: .5 }],
   ['Rustwater', 'isle', 48, { rough: .6, trees: .4 }], ['The Long Hedge', 'ridge', 50, { trees: .45 }], ['Acorn Law', 'highland', 48, { trees: .5, high: .9 }], ['Foxglove Ford', 'bridge', 52, { trees: .4 }], ['Rootwife', 'ring', 52, { trees: .5 }],
   ['Hush', 'isle', 50, { high: 1.1, rough: .5 }], ['Whitemoth', 'twins', 52, { high: 1.1 }], ['Glass Lake', 'lagoon', 52, {}], ['Avalanche Choir', 'highland', 52, { high: 1.3, rough: .8 }], ['The Held Breath', 'shards', 54, { rough: .6 }],
   ['Capstone', 'isle', 52, { trees: .5 }], ['Gill and Lantern', 'ring', 54, { trees: .5 }], ['Quorum', 'shards', 54, { trees: .4 }], ['Soft Floor', 'lagoon', 54, { wet: .06, trees: .5 }], ['The Majority', 'highland', 56, { trees: .55 }],
@@ -24,11 +24,11 @@ const W = [
   ['No Stars Here', 'isle', 60, { rough: .7, high: 1.1 }], ['The Snuffed Row', 'twins', 60, { rough: .6 }], ['Umbra Market', 'shards', 62, { rough: .5 }], ['Hole in the Day', 'lagoon', 62, { high: 1.1 }], ['Morning, Perhaps', 'highland', 64, { high: 1.2, rough: .7 }],
 ];
 export const WORLDS = W.map(([name, form, size, x], i) => {
-  const n = i + 1, reach = Math.floor(i / 5), k = i / 39, G = REACHES[reach], powers = ORDER.filter(p => FROM[p] <= n), boss = i % 5 === 4 ? .035 : 0, d = Math.min(1, k + boss);
+  const n = i + 1, reach = Math.floor(i / 5), k = i / 39, G = REACHES[reach], powers = ORDER.filter(p => FROM[p] <= n), boss = i % 5 === 4 ? .035 : 0, ease = [.50, .72, .84, .90, .95][i] || 1, d = Math.min(1, k + boss);
   // the rival learns to use a power one world after you do
   const theirs = ORDER.filter(p => FROM[p] < n);
   return { n, name, form, size, seed: 100 + n * 37, reach, line: G.lines[i % 5], powers, fresh: ORDER.find(p => FROM[p] === n) || null, wells: n < 2 ? 0 : 2 + (i % 3) + (size > 55 ? 1 : 0), rocks: .015, trees: .25, ...x, drown: 900 + size * 4,
-    glow: [110, 60 + 130 * d], rate: [1, lerp(.55, 1.22, d ** .85)], grow: [1.12, lerp(.72, 1.12, d ** .85)], bands: [i < 3 ? 5 : 4, i < 3 ? 3 : i < 25 ? 4 : 5], rival: { pace: lerp(.35, 4.6, d ** 1.15), wit: lerp(.45, .97, d ** .7), nerve: lerp(1.8, 1.12, d), greed: 20, wake: i < 5 ? 22 - i * 4 : 0, cast: lerp(60, 15, d ** .7), powers: theirs, likes: G.likes } };
+    glow: [110, 60 + 130 * d], rate: [1, lerp(.55, 1.22, d ** .85) * ease], grow: [1.12, lerp(.72, 1.12, d ** .85) * ease], bands: [i < 3 ? 5 : 4, i < 3 ? 3 : i < 25 ? 4 : 5], rival: { pace: lerp(.35, 4.6, d ** 1.15) * ease, wit: lerp(.45, .97, d ** .7), nerve: i < 2 ? 3 : lerp(1.8, 1.12, d), greed: 20, wake: i < 5 ? 22 - i * 4 : 0, cast: lerp(60, 15, d ** .7), powers: theirs, likes: G.likes } };
 });
 export function setup(i, o = {}) { return Object.assign({}, WORLDS[i], o); }
 export function wild(seed, level) { // endless drift: any seed, any strength 0..1

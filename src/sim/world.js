@@ -104,7 +104,7 @@ export class World {
   alive(t) { return this.S.some(s => s.team === t) || this.B.some(b => b.team === t); }
   sweep(A) { let k = 0; for (let i = 0; i < A.length; i++) if (!A[i].dead) A[k++] = A[i]; else this.byId.delete(A[i].id); A.length = k; }
   count() {
-    for (const t of this.T) { t.pop = 0; t.homes = 0; t.bands = 0; t.income = 1.1; } for (const s of this.S) { const t = this.T[s.team]; t.pop += s.pop; t.homes++; if (s.dim <= 0) t.income += s.pop * .0125 * (s.bloom > 0 ? 1.5 : 1); } for (const b of this.B) { this.T[b.team].pop += b.n; this.T[b.team].bands++; }
+    for (const t of this.T) { t.pop = 0; t.homes = 0; t.bands = 0; t.income = 1.1; } for (const s of this.S) { const t = this.T[s.team]; t.pop += s.pop; t.homes++; if (s.dim <= 0) t.income += s.pop * .0105 * (s.bloom > 0 ? 1.5 : 1); } for (const b of this.B) { this.T[b.team].pop += b.n; this.T[b.team].bands++; }
     for (const w of this.wells) { let bd = 5.2, tm = -1; if (this.L.dry(w.x, w.y)) for (const s of this.S) { const d = hypot(s.x - w.x, s.y - w.y) - s.tier * .15; if (d < bd) { bd = d; tm = s.team; } } if (tm !== w.team) { w.team = tm; this.ev('well', w.x + .5, w.y + .5, { team: tm }); } if (tm >= 0) this.T[tm].income += 1.1; } for (const t of this.T) { t.income *= t.rate; t.peak = max(t.peak, t.pop); }
   }
   walk(b) {

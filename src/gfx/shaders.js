@@ -194,13 +194,13 @@ export const UP_FS = `in vec2 uv;out vec4 o;uniform sampler2D uT;uniform vec2 uP
 export const FINAL_FS = COM + `in vec2 uv;out vec4 o;uniform sampler2D uT,uB,uDs;uniform vec2 uPx,uRes;uniform vec3 uTint,uLift;uniform float uExp,uBl,uCa,uVig,uSat,uCon,uGrain,uTime,uFade,uFlash,uCrt,uSharp,uWob;uniform vec3 uFlashC;
 vec3 aces(vec3 v){v=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*v;vec3 a=v*(v+.0245786)-.000090537,b=v*(.983729*v+.4329510)+.238081;v=a/b;return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v,0.,1.);}
 vec3 smp(vec2 p,vec2 ca){return vec3(texture(uT,p+ca).r,texture(uT,p).g,texture(uT,p-ca).b);}
-void main(){vec2 p=uv;if(uCrt>.5){vec2 c=p*2.-1.;c*=1.+.028*dot(c.yx,c.yx)*vec2(1.,1.25);p=c*.5+.5;if(any(lessThan(p,vec2(0)))||any(greaterThan(p,vec2(1)))){o=vec4(0,0,0,1);return;}}
+void main(){vec2 p=uv;float ce=max(1.,uRes.y/256.);vec2 cl=floor(gl_FragCoord.xy/ce);if(uCrt>.5)p=(cl+.5)*ce/uRes;
  if(uWob>0.)p+=uWob*vec2(sin(p.y*19.+uTime*1.35)+.5*sin(p.y*43.-uTime*2.2+p.x*7.),cos(p.x*23.+uTime*1.15)+.5*sin(p.x*51.+uTime*1.9))*.001;
  vec2 d=texture(uDs,p).xy;p+=d;vec2 c=p-.5;float r2=dot(c,c);vec2 ca=c*r2*uCa*.007+d*.03;vec3 h=smp(p,ca);
  vec3 n=(texture(uT,p+vec2(uPx.x,0)).rgb+texture(uT,p-vec2(uPx.x,0)).rgb+texture(uT,p+vec2(0,uPx.y)).rgb+texture(uT,p-vec2(0,uPx.y)).rgb)*.25;vec3 sh=(h-n)/(1.+max(h,n));h=max(h+clamp(sh,-.35,.35)*uSharp*(1.+min(h,vec3(1.))),0.);
  vec3 b=texture(uB,p).rgb;h=h+b*uBl;h*=uExp*uTint;h+=uLift*uExp;h*=1.-uVig*smoothstep(.10,.62,r2);
  h+=uFlashC*uFlash;vec3 q=aces(h*1.05);float l=dot(q,vec3(.2126,.7152,.0722));q=max(mix(vec3(l),q,uSat),0.);q=mix(vec3(.18),q,uCon);q=clamp(q,0.,1.);q=pow(q,vec3(1./2.2));
  float g=fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5;q+=g*uGrain*(1.1-l);
- if(uCrt>.5){float ln=uRes.y/270.;float s=.5+.5*cos(uv.y*uRes.y/ln*6.28318);q*=mix(1.10,.70,s*(1.-.45*l));float m=mod(gl_FragCoord.x,3.);q*=m<1.?vec3(1.12,.94,.94):m<2.?vec3(.94,1.12,.94):vec3(.94,.94,1.12);}
+ if(uCrt>.5){ivec2 k=ivec2(cl)&3;int y=k.x^k.y;float bay=float(((y&1)<<3)|((k.y&1)<<2)|((y&2))|((k.y&2)>>1))/16.;q=(q-.5)*1.12+.52;q=floor(clamp(q,0.,1.)*15.+bay)/15.;}
  q*=uFade;q+=(ign(gl_FragCoord.xy)-.5)/255.;o=vec4(q,1.);}`;
 export const COPY_FS = `in vec2 uv;out vec4 o;uniform sampler2D uT;void main(){o=texture(uT,uv);}`;
