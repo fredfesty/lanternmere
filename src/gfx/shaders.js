@@ -47,7 +47,7 @@ void main(){
  r=clamp(r+((t.w-.5)*.55+(t2.w-.5)*.25+(.6-gr)*.12)*ks,.045,1.);
  ao*=mix(1.,smoothstep(.0,.55,cav),.75*ks);
  vec3 dx=dFdx(N),dy=dFdy(N);r=sqrt(sqrt(min(1.,r*r*r*r+min(.22,(dot(dx,dx)+dot(dy,dy))*.5))));
- vec3 em=vec3(0.);float seed=fract(vI.w),hero=step(1.,vI.w);vec3 tmc=hero>.5?uTm1:uTm0;if(K==8||K==9){c*=tmc*1.5;}if(uSnowy>0.&&K!=2&&K!=10){float up=smoothstep(.35,.75,N.z+(cav-.5)*.6);c=mix(c,uTop,up*uSnowy*step(e,.01));}
+ vec3 em=vec3(0.);float seed=fract(vI.w),hero=step(1.,vI.w);vec3 tmc=hero>.5?uTm1:uTm0;if(K==8||K==9){c*=tmc*1.5;}if(K==12){float q=fract(seed*7.31);vec3 rt=q<.34?vec3(1.75,1.12,.42):q<.58?vec3(1.55,.50,.27):q<.80?vec3(.42,.62,.92):vec3(.50,.72,.38);c*=mix(rt,rt.gbr*.4+.4,.10)*(.85+.35*fract(seed*23.7));}if(uSnowy>0.&&K!=2&&K!=10){float up=smoothstep(.35,.75,N.z+(cav-.5)*.6);c=mix(c,uTop,up*uSnowy*step(e,.01));}
  if(e>0.01){float p=1.;if(K==3){float ph=fract(uTime*.55+seed+vW.x*.035);p=.12+1.5*smoothstep(.0,.05,ph)*smoothstep(.45,.10,ph);}
   if(K==5){p=.55+.45*sin(uTime*7.+vP.x*9.+seed*40.)*sin(uTime*4.3+vP.y*11.);}
   vec3 h=vCol.rgb*vCol.rgb;if(K==10){h=tmc;p=uWinK*(.82+.18*sin(uTime*(2.+seed*3.)+seed*60.+vP.x*2.));}if(K==11){h=mix(vec3(1.),tmc,.8);}em=h*e*vI.y*p*(K==1?mix(.25,1.3,cav):1.);c*=.2;}
