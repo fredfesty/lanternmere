@@ -13,13 +13,13 @@ It is an original game with its own world, peoples, powers and music, made out o
 | | |
 |---|---|
 | ![A village by day](docs/village.jpg) | ![A winter night](docs/night.jpg) |
-| ![A falling star is called](docs/starfall.jpg) | ![Karn Dool the Loud](docs/intro.jpg) |
+| ![Kilnheart, the volcano](docs/volcano.jpg) | ![Karn Dool the Loud](docs/intro.jpg) |
 
 ## How it works
 
 - **Shape the land.** Level ground becomes farmland. More of it turns a camp into a hall, a lamphouse and at last a Great Lantern.
 - **Gather Glow.** Your people send you light. Moonwells give more to whoever lives beside them.
-- **Work eight wonders.** Bloom, Briar, Thunderhead, Lamp Moths, Falling Star, Colossus, The Maw and High Tide.
+- **Work fourteen wonders.** Bloom, Sleeper's Shrug (an earthquake), Wisp Fen (a bog that lures walkers), Kilnheart (a volcano), the Wickwarden, Thunderhead, Briar, Kitewind, Lamp Moths, Falling Star, Colossus, The Maw, High Tide, and The Long Walk, which ends everything.
 - **Sing.** The Hearth song settles your people, the Road song gathers them at a banner, the War song sends them hunting.
 - **Forty worlds** in eight reaches, each under a different god, from gentle to merciless. **Wild waters** makes endless islands from any number.
 
@@ -31,7 +31,7 @@ It is an original game with its own world, peoples, powers and music, made out o
 | Right button | lower land |
 | W A S D, middle drag, minimap | move |
 | Q E, wheel | turn, zoom |
-| 1 to 8 | choose a wonder, then click |
+| 1 to 0, R F G T | choose a wonder, then click |
 | Z X C | Hearth, Road and War songs |
 | Space, Tab | pause, change speed |
 | V, M, Esc | 1989 picture, sound, menu |
