@@ -49,6 +49,7 @@ One self-contained `index.html`, no libraries and no downloaded assets. The engi
 
 ```
 node tools/bake.mjs         sculpt the models (only what changed)
+node tools/volume.mjs       check that every volume button goes the right way
 node tools/build.mjs        build index.html
 node tools/play.mjs 1 40 4 steady    let bots play the worlds
 node tools/flow.mjs out     walk through the game in a headless browser
